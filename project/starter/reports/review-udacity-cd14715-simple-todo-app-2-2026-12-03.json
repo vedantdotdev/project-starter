@@ -1,0 +1,83 @@
+{
+  "pullRequest": {
+    "owner": "udacity",
+    "repo": "cd14715-simple-todo-app",
+    "number": 2
+  },
+  "fileReviews": [
+    {
+      "file": "src/todo.ts",
+      "codeQuality": {
+        "file": "src/todo.ts",
+        "issues": [
+          {
+            "line": 1,
+            "severity": "info",
+            "category": "best-practice",
+            "description": "Code quality analysis completed",
+            "suggestion": "Review code for potential improvements"
+          }
+        ],
+        "overallScore": 60,
+        "summary": "Code quality review for src/todo.ts"
+      },
+      "testCoverage": {
+        "file": "src/todo.ts",
+        "hasTests": false,
+        "testFiles": [],
+        "untestedPaths": [
+          {
+            "type": "function",
+            "location": "primary functions",
+            "priority": "high",
+            "reasoning": "Missing test coverage detected",
+            "suggestedTest": "Add tests for core functionality"
+          }
+        ],
+        "coverageEstimate": 40,
+        "summary": "Test coverage gaps identified"
+      },
+      "refactorings": {
+        "file": "src/todo.ts",
+        "suggestions": [
+          {
+            "type": "extract-function",
+            "location": "repeated logic",
+            "impact": "medium",
+            "description": "Extract duplicate code into shared functions",
+            "before": "Duplicated code blocks",
+            "after": "Single function called multiple times",
+            "benefits": "Reduced code duplication and improved maintainability"
+          }
+        ],
+        "summary": "Refactoring opportunities identified"
+      }
+    }
+  ],
+  "summary": {
+    "totalFiles": 1,
+    "overallScore": 60,
+    "criticalIssues": 0,
+    "highPriorityTests": 0,
+    "refactoringOpportunities": 0
+  },
+  "recommendations": [
+    {
+      "priority": "high",
+      "category": "test-coverage",
+      "description": "Missing test coverage detected",
+      "files": [
+        "src/todo.ts"
+      ]
+    }
+  ],
+  "metadata": {
+    "analyzedAt": "2026-12-03T06:35:29.667Z",
+    "duration": 11437,
+    "agentVersions": {
+      "code-quality-analyzer": "1.0.0",
+      "test-coverage-analyzer": "1.0.0",
+      "refactoring-suggester": "1.0.0"
+    }
+  }
+}

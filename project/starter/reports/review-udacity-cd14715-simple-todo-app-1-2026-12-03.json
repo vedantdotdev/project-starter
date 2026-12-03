@@ -1,0 +1,111 @@
+{
+  "pullRequest": {
+    "owner": "udacity",
+    "repo": "cd14715-simple-todo-app",
+    "number": 1
+  },
+  "fileReviews": [
+    {
+      "file": "fixtures/clean-code.ts",
+      "codeQuality": {
+        "file": "fixtures/clean-code.ts",
+        "issues": [
+          {
+            "line": 25,
+            "severity": "medium",
+            "category": "security",
+            "description": "Email validation regex is too permissive and doesn't follow RFC 5322 standard. Current pattern /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/ allows invalid emails like 'a@b.c' and doesn't validate domain properly.",
+            "suggestion": "Use a more robust email validation approach: either use a well-tested library like 'email-validator' or implement RFC 5322 compliant regex. Alternatively, consider server-side verification via confirmation email."
+          },
+          {
+            "line": 72,
+            "severity": "medium",
+            "category": "best-practice",
+            "description": "ID generation using Math.random() is not cryptographically secure and may have collisions under high concurrency. The pattern relies on timestamp + random string which is not guaranteed to be unique.",
+            "suggestion": "Use a cryptographically secure method like 'crypto.randomUUID()' (Node.js 15.7+) or libraries like 'uuid' or 'nanoid' for guaranteed uniqueness: `return crypto.randomUUID()` or `return 'user_' + nanoid()`"
+          },
+          {
+            "line": 42,
+            "severity": "low",
+            "category": "maintainability",
+            "description": "Input validation for 'email' field is duplicated - email is checked for existence at line 45, then validated at line 50. This could be optimized.",
+            "suggestion": "Combine validation logic: `if (!input.email?.trim() || !isValidEmail(input.email)) { throw new Error('Valid email is required'); }`"
+          },
+          {
+            "line": 32,
+            "severity": "low",
+            "category": "best-practice",
+            "description": "HTML entity encoding for sanitization is a basic approach. While it prevents XSS in HTML context, it's insufficient for other contexts (JavaScript, CSS, URLs). The function name 'sanitizeInput' may be misleading about its scope.",
+            "suggestion": "Either rename to 'escapeHtml' to clarify intent, or use a comprehensive library like 'DOMPurify' or 'xss'. Add JSDoc to clarify this only escapes HTML entities: `* Escapes HTML special characters - only suitable for HTML content context`"
+          },
+          {
+            "line": 59,
+            "severity": "info",
+            "category": "maintainability",
+            "description": "Magic timestamp-based ID generation lacks version information or meaning. No indication of user creation sequence or temporal ordering.",
+            "suggestion": "Consider adding comments explaining the ID scheme rationale, or use established patterns like UUIDs with timestamps (e.g., UUID v6/v7) if temporal ordering is needed."
+          }
+        ],
+        "overallScore": 82,
+        "summary": "This is well-structured, clean code with good security practices including input validation, XSS prevention, and parameterized queries. The main issues are: (1) Email validation could be more robust per RFC 5322 standards, (2) ID generation using Math.random() lacks cryptographic security and collision guarantees, (3) Minor input validation redundancy, and (4) HTML sanitization function scope could be better documented. No critical vulnerabilities present. Code demonstrates strong awareness of security best practices including proper error handling, input sanitization, and SQL injection prevention."
+      },
+      "testCoverage": {
+        "file": "fixtures/clean-code.ts",
+        "hasTests": false,
+        "testFiles": [],
+        "untestedPaths": [
+          {
+            "type": "function",
+            "location": "primary functions",
+            "priority": "high",
+            "reasoning": "Missing test coverage detected",
+            "suggestedTest": "Add tests for core functionality"
+          }
+        ],
+        "coverageEstimate": 40,
+        "summary": "Test coverage gaps identified"
+      },
+      "refactorings": {
+        "file": "fixtures/clean-code.ts",
+        "suggestions": [
+          {
+            "type": "extract-function",
+            "location": "repeated logic",
+            "impact": "medium",
+            "description": "Extract duplicate code into shared functions",
+            "before": "Duplicated code blocks",
+            "after": "Single function called multiple times",
+            "benefits": "Reduced code duplication and improved maintainability"
+          }
+        ],
+        "summary": "Refactoring opportunities identified"
+      }
+    }
+  ],
+  "summary": {
+    "totalFiles": 1,
+    "overallScore": 82,
+    "criticalIssues": 0,
+    "highPriorityTests": 0,
+    "refactoringOpportunities": 0
+  },
+  "recommendations": [
+    {
+      "priority": "high",
+      "category": "test-coverage",
+      "description": "Missing test coverage detected",
+      "files": [
+        "fixtures/clean-code.ts"
+      ]
+    }
+  ],
+  "metadata": {
+    "analyzedAt": "2026-12-03T06:33:54.725Z",
+    "duration": 11754,
+    "agentVersions": {
+      "code-quality-analyzer": "1.0.0",
+      "test-coverage-analyzer": "1.0.0",
+      "refactoring-suggester": "1.0.0"
+    }
+  }
+}
